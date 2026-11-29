@@ -198,7 +198,7 @@ const E = [
 [4,1,"1789-05","Estates General opens at Versailles","How to vote is still undecided.","pp. 358–360"],
 [4,1,"1789-06-17","National Assembly declared","The Third Estate refuses to meet separately and claims to speak for the nation.","pp. 358–360"],
 [4,1,"1789-06-20","Tennis Court Oath","Locked out, deputies swear not to separate until France has a constitution.","pp. 358–360"],
-[4,1,"1789-06-27","Louis orders all estates to join","The king gives in, and the Assembly becomes the National Constituent Assembly.","pp. 358–360"],
+[4,1,"1789-06-27","National Constituent Assembly formed","The king gives in and orders the clergy and nobles to join; the Assembly becomes the National Constituent Assembly.","pp. 358–360"],
 // Unit 4, Act 2
 [4,2,"1789-07-11","Louis dismisses Necker","Parisians fear a royal attack on the Assembly.","pp. 360–361"],
 [4,2,"1789-07-14","Fall of the Bastille","Parisians storm the fortress for weapons: the first journée.","pp. 360–361"],

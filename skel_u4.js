@@ -10,8 +10,10 @@ SKEL["4.1"] = {
     ["1781", "Necker's report on royal finances", "Necker claims a surplus by leaving out war costs, and reveals big court pensions.", "Makes new taxes harder to justify."],
     ["1787", "Assembly of Notables meets", "Hand-picked nobles and clergy reject Calonne's land tax and say only the Estates General can approve taxes.", "Nobles try to gain power at the king's expense and force the Estates General."],
     ["1788", "Doubling the Third", "The Third Estate gets twice as many deputies, but voting by order or by head is undecided.", "Voting by head would let the Third Estate win; the fight over it becomes the crisis."],
+    ["1789", "Estates General opens at Versailles", "The three estates meet in May for the first time since 1614, with voting still undecided.", "The Third Estate refuses to meet as a separate order: the standoff that leads to the National Assembly."],
     ["1789", "National Assembly declared", "On June 17 the Third Estate declares itself the National Assembly.", "Claims sovereignty for the nation, not the king."],
-    ["1789", "Tennis Court Oath", "Locked out, deputies swear not to separate until France has a constitution.", "Louis gives in on June 27 and orders the other estates to join."]
+    ["1789", "Tennis Court Oath", "Locked out, deputies swear not to separate until France has a constitution.", "Shows the deputies won't back down, so the king has to respond."],
+    ["1789", "National Constituent Assembly formed", "On June 27 Louis gives in and orders the clergy and nobles to join the Third Estate.", "The king can now only govern with the Assembly, which sets out to write a constitution."]
   ],
   people: [
     ["Louis XVI", "King of France", "Restored the parlements, called the Estates General, and kept backing down.", "His weakness let the crisis become a revolution.", ["Marie Antoinette", "Jacques Necker"]],
@@ -38,7 +40,9 @@ SKEL["4.2"] = {
     "Enlightenment ideas of rights and popular sovereignty guide the deputies."
   ],
   turns: [
+    ["1789", "Louis dismisses Necker", "On July 11 the king fires the popular finance minister and moves troops toward Paris.", "Parisians fear a royal attack on the Assembly and arm themselves."],
     ["1789", "Fall of the Bastille", "Fearing an attack after Necker's firing, Parisians storm the Bastille for weapons on July 14.", "The first journée: crowds change the revolution, and Louis accepts it."],
+    ["1789", "The Great Fear", "Rumors of noble plots spread; peasants attack châteaux and burn the records of their feudal dues.", "Panics the Assembly into abolishing privileges on August 4."],
     ["1789", "Night of August 4", "After the Great Fear, nobles and clergy give up feudal dues, tithes, and tax exemptions.", "Ends the old social order: everyone under the same laws."],
     ["1789", "Declaration of the Rights of Man and Citizen", "Declares men free and equal in rights, with sovereignty in the nation.", "Civic equality and popular sovereignty, though only for men."],
     ["1789", "Women's March on Versailles", "About 7,000 women march for bread and force the royal family to Paris.", "Government now works under the crowd's pressure."],
@@ -71,10 +75,12 @@ SKEL["4.3"] = {
     "Paris shopkeepers and artisans (sans-culottes) suffer from food shortages and inflation."
   ],
   turns: [
+    ["1790", "Burke's Reflections on the Revolution in France", "Burke attacks the revolution's 'blind rationalism' and defends tradition.", "Becomes the handbook of conservatism; Paine answers with Rights of Man."],
     ["1792", "France declares war on Austria", "Girondists push for war; the king hopes defeat will restore him.", "Starts wars lasting until 1815, and war radicalizes everything."],
     ["1792", "Monarchy overthrown", "On August 10 a crowd invades the Tuileries; the royal family is imprisoned.", "The constitutional monarchy ends; the Paris crowd is now the strongest force."],
     ["1792", "France declared a republic", "After Valmy, a Convention elected by all men declares a republic.", "France has no king and offers to help all peoples overthrow theirs."],
     ["1793", "Louis XVI executed", "The Convention convicts and executes Louis in January.", "Europe forms the First Coalition; the Vendée revolts."],
+    ["1793", "Committee of Public Safety created", "The Convention creates a small, near-dictatorial committee to run the war and crush enemies at home.", "Under Robespierre it will run the Terror."],
     ["1793", "Girondists purged", "Sans-culottes force the Girondists out; the Mountain takes full control.", "The most radical Jacobins now run the republic."],
     ["1793", "Levée en masse", "Carnot drafts the whole nation for war: soldiers, workers, women, and children.", "The first total war; French armies start winning."],
     ["1795", "Third Partition of Poland", "Russia, Prussia, and Austria crush Kosciuszko and divide what's left of Poland.", "Poland's reform constitution is erased; conservative monarchs strike back."]

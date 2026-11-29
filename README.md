@@ -12,6 +12,8 @@ Chronicle is built so you understand each act, not just recognize facts. Every a
 4. **Explain it:** why, how, compare, and change-over-time questions, plus "why did this matter?" for every turning point and "who was this?" for every key person, answered in your own words.
 5. **Pass the checkpoint:** 15 questions (mostly main points), the turning points in order, and 2 explanations. Pass all three parts and the act is **Ready**. Ready acts keep coming back in your reviews.
 
+**Main events only.** Each act's timeline is its handful of main events (6 to 9), the same turning points as its one-page lesson. Those are the only events in the Timeline, date questions, Event Test, and map pins. Other events from the readings still appear in Learn under "Other events in this act," as background with no dates to memorize.
+
 Each unit also has a **unit checkpoint**: a 20-question mixed test, turning points from across the unit in order, a short answer, and a thesis.
 
 - **Today:** your next step, plus a daily session of reviews that are due and a little new material, an exam countdown (May 4, 2027), and your streak.

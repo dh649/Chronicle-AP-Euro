@@ -14,6 +14,7 @@ SKEL["2.1"] = {
   turns: [
     ["1488", "Dias rounds the Cape of Good Hope", "Portugal works its way down the African coast, and Dias reaches Africa's southern tip.", "Proves a sea route around Africa to Asia is possible."],
     ["1492", "Columbus reaches the Americas", "Sailing west for Spain to reach Asia, Columbus lands in the Caribbean instead.", "Opens the Americas to Spain and starts conquest, colonies, and the Columbian Exchange."],
+    ["1494", "Treaty of Tordesillas", "Spain and Portugal split newly found lands along a line through the Atlantic.", "Portugal gets Brazil and the route around Africa; Spain gets most of the Americas."],
     ["1498", "Vasco da Gama reaches India", "Da Gama sails around Africa to India.", "Gives Portugal direct access to Indian Ocean trade and a trading-post empire."],
     ["1521", "Cortés topples the Aztec Empire", "Cortés defeats the Aztecs with steel and guns, Indigenous allies, and above all smallpox.", "Exploration becomes conquest. Disease causes a catastrophic Indigenous population collapse."],
     ["1532", "Pizarro conquers the Inca Empire", "Pizarro takes the Inca Empire the same way.", "Spain gains huge silver mines that will fund its wars in Europe."],
@@ -45,6 +46,7 @@ SKEL["2.2"] = {
     "Religion mixes with politics: who controls taxes, local rights, and the crown."
   ],
   turns: [
+    ["1555", "Peace of Augsburg", "Each German prince chooses Catholicism or Lutheranism for his land; Calvinism is left out.", "Ends Germany's first religious wars but leaves a gap that helps cause the Thirty Years' War."],
     ["1556", "Philip II inherits Spain", "Charles V splits his lands; Philip gets Spain, the Netherlands, and the Americas.", "A devout Catholic king with American silver sets out to crush heresy and centralize control."],
     ["1567", "Alba's Council of Blood", "Philip sends the Duke of Alba to punish the rebellious Netherlands.", "Harsh repression turns a tax-and-rights protest into a full revolt led by William of Orange."],
     ["1572", "St. Bartholomew's Day Massacre", "Catholic mobs kill thousands of Huguenots, starting in Paris, after the attack on Coligny.", "Ends hopes of compromise in France and pushes Huguenots to argue that persecuting rulers can be resisted."],
@@ -115,6 +117,7 @@ SKEL["2.4"] = {
     ["1629", "Charles I begins his Personal Rule", "Charles rules eleven years without Parliament.", "Deepens distrust; when a Scottish revolt forces him to recall Parliament in 1640, the showdown begins."],
     ["1642", "English Civil War begins", "Cavaliers (the king) fight Roundheads (Parliament); Cromwell becomes Parliament's key general.", "The fight over who controls England becomes a war."],
     ["1649", "Charles I executed", "Parliament wins, tries the king, and executes him; England becomes a republic dominated by Cromwell.", "A king is put to death by his own subjects, but military rule under Cromwell proves unpopular."],
+    ["1649", "The Fronde begins", "French nobles and the Parlement of Paris revolt against Mazarin's taxes, forcing the boy king to flee Paris.", "The revolt fails, and Louis XIV learns that nobles must be controlled."],
     ["1660", "Restoration of Charles II", "The monarchy returns, but Parliament stays powerful.", "England goes back to kings, on Parliament's terms."],
     ["1688", "Glorious Revolution", "Parliament invites William III and Mary; the Catholic James II flees.", "A mostly bloodless change that settles the fight in Parliament's favor."],
     ["1689", "English Bill of Rights", "Limits the crown: Parliament must approve taxes and armies, and elections and speech in Parliament are protected.", "England becomes a constitutional monarchy, the opposite of France."]

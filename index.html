@@ -665,7 +665,7 @@ details.settings { background: var(--surface); border: 1px solid var(--hair); bo
   </div>
 </section>
 
-<div class="version" aria-label="App version">v2.4 · Nov 27, 2026</div>
+<div class="version" aria-label="App version">v2.5 · Nov 29, 2026</div>
 
 <script src="skel_u2.js"></script>
 <script src="skel_u3.js"></script>
@@ -697,12 +697,16 @@ details.settings { background: var(--surface); border: 1px solid var(--hair); bo
 <script>
 (() => {
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  const EV = E.map((r, i) => {
+  // EV_ALL is every event in the data. EV, which every mode uses, keeps only each act's main events: the turning points
+  // in its one-page lesson (SKEL). The rest stay readable in Learn but aren't drilled, timed, or put on the timeline.
+  const EV_ALL = E.map((r, i) => {
     const [u, a, date, title, blurb, pages, label] = r;
     const [y, m, d] = date.split("-").map(Number);
     const shown = label || (m ? (d ? `${MONTHS[m-1]} ${d}, ${y}` : `${MONTHS[m-1]} ${y}`) : String(y));
     return { id: i, act: `${u}.${a}`, u, y, m: m || 0, d: d || 0, title, blurb, pages, shown };
   });
+  const isMainEv = e => typeof SKEL === "undefined" || !SKEL[e.act] || SKEL[e.act].turns.some(t => t[1] === e.title);
+  const EV = EV_ALL.filter(isMainEv);
   // Compare at the precision both events share: a year-only event ties with anything in that year.
   function cmp(a, b) {
     if (a.y !== b.y) return a.y - b.y;
@@ -1749,8 +1753,11 @@ details.settings { background: var(--surface); border: 1px solid var(--hair); bo
   // ---- Learn story: an interactive walkthrough of each act ----
   const SY = { act: null, cards: [], i: 0, lock: 0, lockN: 0, picked: [], state: null };
   function buildStory(a) {
-    const S = STORIES[a] || { p: [], w: [], h: [] }, L = LESSONS[a];
+    const S0 = STORIES[a] || { p: [], w: [], h: [] }, L = LESSONS[a];
     const evs = EV.filter(e => e.act === a).sort((x, y) => fullKey(x) - fullKey(y));
+    // A story card tied to a background event moves to the nearest main event, so no card is lost.
+    const remap = t => { if (!t || evs.some(e => e.title === t)) return t; const m = EV_ALL.find(e => e.title === t && e.act === a); if (!m || !evs.length) return t; return evs.reduce((b, e) => Math.abs(fullKey(e) - fullKey(m)) < Math.abs(fullKey(b) - fullKey(m)) ? e : b).title; };
+    const S = { p: S0.p.map(x => [remap(x[0]), ...x.slice(1)]), w: S0.w.map(x => [remap(x[0]), ...x.slice(1)]), h: S0.h.map(x => [remap(x[0]), ...x.slice(1)]) };
     const anchors = new Set([...S.p.map(p => p[0]), ...S.w.map(w => w[0]), ...S.h.map(h => h[0])].filter(Boolean));
     const key = evs.filter(e => anchors.has(e.title));
     const rest = evs.filter(e => !anchors.has(e.title)), want = Math.min(evs.length, Math.max(6, key.length));
@@ -1976,6 +1983,7 @@ details.settings { background: var(--surface); border: 1px solid var(--hair); bo
       <div class="angle"><div class="label">How it connects</div><p>${esc(L.connect)}</p></div>
       <div class="dsec"><div class="label">Key terms</div><dl class="terms">${L.terms.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl></div>
       <div class="dsec"><div class="label">Key events</div><ol class="seq">${evs.map(e => `<li><span class="pb">${esc(e.shown)}</span><span><b>${esc(e.title)}</b><br>${esc(e.blurb)}</span></li>`).join("")}</ol></div>
+      ${(() => { const more = EV_ALL.filter(e => e.act === a && !isMainEv(e)).sort((x, y) => fullKey(x) - fullKey(y)); return more.length ? `<details class="nsec"><summary>Other events in this act (background, no dates to memorize) · ${more.length}</summary><ul class="bul" style="margin-top:8px">${more.map(e => `<li><b>${esc(e.title)}:</b> ${esc(e.blurb)}</li>`).join("")}</ul></details>` : ""; })()}
       ${ch ? `<div class="dsec"><div class="label">Cause and effect</div><ol class="bul chainlist">${ch.map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>` : ""}
       ${pp.length ? `<div class="dsec"><div class="label">Key people</div><div class="pgrid">${pp.map(p => `<div class="pcard"><h4>${esc(p.name)}</h4><div class="role">${esc(p.role)}</div><ul>${p.clues.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>`).join("")}</div></div>` : ""}
       <div class="dsec"><div class="label">Go deeper</div><div class="chiprow">${dv.map(d => `<button class="chip" data-dive="${d.id}">Deep dive: ${esc(d.title)}</button>`).join("")}<button class="chip" id="ma-map">See it on the map</button></div></div>
