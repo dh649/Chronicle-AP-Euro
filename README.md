@@ -4,13 +4,14 @@ A study game for AP European History, built from my Units 2–5 textbook reading
 
 ## How it works (v2.2)
 
-Chronicle is built so you understand each act, not just recognize facts. Every act has five steps:
+Chronicle is built so you understand each act, not just recognize facts. Every act has six steps:
 
 1. **Understand it:** the act in one page. The big question, what you need to know going in, the turning points in order with the "so what" for each, key people (what they did, why they matter, who they're connected to), how it ended up, and links to the acts before and after.
-2. **Rebuild it from memory:** put the turning points in order, match people to what they did, and answer the big question in a few sentences. Pass with 80%.
-3. **Remember the main points:** recall-first cards with spaced repetition. Main points (the skeleton's events and people, key terms, the cause-and-effect chain) come first and come back a little more often than details.
-4. **Explain it:** why, how, compare, and change-over-time questions, plus "why did this matter?" for every turning point and "who was this?" for every key person, answered in your own words.
-5. **Pass the checkpoint:** 15 questions (mostly main points), the turning points in order, and 2 explanations. Pass all three parts and the act is **Ready**. Ready acts keep coming back in your reviews.
+2. **Know the main events:** a drill on each main event, both ways: read what happened and pick the event, then see the event and explain what it was and why it mattered. Misses come back a few cards later, and you finish when every one is right. Each unit also has a Main events drill that mixes all its acts.
+3. **Rebuild it from memory:** put the turning points in order, match people to what they did, and answer the big question in a few sentences. Pass with 80%.
+4. **Remember the main points:** recall-first cards with spaced repetition. Main points (the skeleton's events and people, key terms, the cause-and-effect chain) come first and come back a little more often than details.
+5. **Explain it:** why, how, compare, and change-over-time questions, plus "why did this matter?" for every turning point and "who was this?" for every key person, answered in your own words.
+6. **Pass the checkpoint:** 15 questions (mostly main points), the turning points in order, and 2 explanations. Pass all three parts and the act is **Ready**. Ready acts keep coming back in your reviews.
 
 **Main events only.** Each act's timeline is its handful of main events (6 to 9), the same turning points as its one-page lesson. Those are the only events in the Timeline, date questions, Event Test, and map pins. Other events from the readings still appear in Learn under "Other events in this act," as background with no dates to memorize.
 

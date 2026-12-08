@@ -549,6 +549,7 @@ details.settings { background: var(--surface); border: 1px solid var(--hair); bo
   <section id="v-exrun" class="section" hidden><div id="exrun-body" class="section" style="gap:16px"></div></section>
   <section id="v-games" class="section" hidden><div id="games-body" class="section" style="gap:16px"></div></section>
   <section id="v-skel" class="section" hidden><div id="skel-body" class="section" style="gap:20px"></div></section>
+  <section id="v-know" class="section" hidden><div id="know-body" class="section" style="gap:14px"></div></section>
   <section id="v-skchk" class="section" hidden><div id="skchk-body" class="section" style="gap:18px"></div></section>
   <section id="v-ckpt" class="section" hidden><div id="ckpt-body" class="section" style="gap:16px"></div></section>
   <section id="v-tutor" class="section" hidden><div id="tutor-body" class="section" style="gap:14px"></div></section>
@@ -665,7 +666,7 @@ details.settings { background: var(--surface); border: 1px solid var(--hair); bo
   </div>
 </section>
 
-<div class="version" aria-label="App version">v2.6 · Dec 8, 2026</div>
+<div class="version" aria-label="App version">v2.7 · Dec 8, 2026</div>
 
 <script src="skel_u2.js"></script>
 <script src="skel_u3.js"></script>
@@ -2510,6 +2511,7 @@ details.settings { background: var(--surface); border: 1px solid var(--hair); bo
     if (Array.isArray(r.exam)) { const seen = new Set(SR.exam.map(x => x.t + x.id)); r.exam.forEach(x => { if (x && !seen.has(x.t + x.id)) SR.exam.push(x); }); SR.exam.sort((a, b) => a.t - b.t); }
     Object.entries(r.acts || {}).forEach(([a, x]) => { if (!ACTS[a] || !x) return; const m = actSt(a);
       m.read = Math.max(m.read || 0, x.read || 0) || undefined; if ((x.skel || 0) > (m.skel || 0)) { m.skel = x.skel; m.skelT = x.skelT; }
+      if (x.know && (!m.know || x.know.t > m.know.t)) m.know = x.know;
       if (x.ck && (!m.ck || (x.ck.pass && !m.ck.pass) || (x.ck.pass === m.ck.pass && x.ck.t > m.ck.t))) m.ck = x.ck; });
     Object.entries(r.units || {}).forEach(([u, x]) => { const m = SR.units[u]; if (x && (!m || (x.pass && !m.pass) || (x.pass === m.pass && x.t > m.t))) SR.units[u] = x; });
     if (r.settings && (r.settings.setT || 0) > (SR.settings.setT || 0)) SR.settings = Object.assign({}, SR.settings, r.settings);
@@ -2551,9 +2553,9 @@ details.settings { background: var(--surface); border: 1px solid var(--hair); bo
   }
 
   // ---------- views and navigation ----------
-  const NEWVIEWS = ["today", "learn", "lact", "sess", "exam", "exrun", "games", "skel", "skchk", "ckpt", "tutor"];
+  const NEWVIEWS = ["today", "learn", "lact", "sess", "exam", "exrun", "games", "skel", "know", "skchk", "ckpt", "tutor"];
   views.push(...NEWVIEWS);
-  const NAV_OF = v => ({ today: "today", learn: "learn", lact: "learn", skel: "learn", skchk: "learn", ckpt: "learn", tutor: "learn", sess: SS.from || "today", exam: "exam", exrun: "exam", mastery: "learn", mact: "learn", mquiz: "learn", mstory: "learn" }[v] || "games");
+  const NAV_OF = v => ({ today: "today", learn: "learn", lact: "learn", skel: "learn", know: "learn", skchk: "learn", ckpt: "learn", tutor: "learn", sess: SS.from || "today", exam: "exam", exrun: "exam", mastery: "learn", mact: "learn", mquiz: "learn", mstory: "learn" }[v] || "games");
   const _show = show;
   show = function (v) {
     _show(v);
@@ -3163,6 +3165,7 @@ Reply with only JSON: {"rows": [{"name": rubric row name, "earned": number, "max
     const und = undFor(a), undSeen = und.filter(f => getIt(f.key)).length, need = Math.min(8, und.length);
     return [
       { k: "read", n: "Understand it", d: "The act in one page: the big question, turning points and why they mattered, key people, results.", done: !!st.read, info: st.read ? "Read" : "About 5 minutes" },
+      { k: "know", n: "Know the main events", d: "Drill each main event: what it was and why it mattered, until you get every one right.", done: !!st.know, info: st.know ? `Done ${dateStr(st.know.t)} · ${st.know.first} of ${st.know.n} on the first try` : `${(SKEL[a] || { turns: [] }).turns.length} main events` },
       { k: "skel", n: "Rebuild it from memory", d: "Put the turning points in order, match the people, and answer the big question.", done: (st.skel || 0) >= SKEL_PASS, info: st.skel != null ? `Best ${st.skel}% (pass ${SKEL_PASS}%)` : `Pass with ${SKEL_PASS}%` },
       { k: "study", n: "Remember the main points", d: "Recall cards, main points first. Spaced reviews keep them fresh.", done: core.length ? coreSeen / core.length >= 0.9 : true, info: `${coreSeen} of ${core.length} main points seen` },
       { k: "explain", n: "Explain it", d: "Why, how, and so what, in your own words.", done: undSeen >= need, info: `${undSeen} of ${need} explained` },
@@ -3173,9 +3176,9 @@ Reply with only JSON: {"rows": [{"name": rubric row name, "earned": number, "max
   function actStatus(a) {
     if (isReady(a)) return { label: "Ready", cls: "ready" };
     const s = actSteps(a), i = s.findIndex(x => !x.done), started = s.some(x => x.done) || actProgress(a).seen > 0;
-    return started ? { label: `Step ${i + 1} of 5`, cls: "going" } : { label: "Not started", cls: "" };
+    return started ? { label: `Step ${i + 1} of ${s.length}`, cls: "going" } : { label: "Not started", cls: "" };
   }
-  function runStep(a, k) { activate(a); ({ read: openSkel, skel: startSkelCheck, study: startActStudy, explain: startUnd, check: startCheckpoint })[k](a); }
+  function runStep(a, k) { activate(a); ({ read: openSkel, know: startKnow, skel: startSkelCheck, study: startActStudy, explain: startUnd, check: startCheckpoint })[k](a); }
   const prevAct = a => { const i = ACT_ORDER.indexOf(a), p = ACT_ORDER[i - 1]; return p && unitOf(p) === unitOf(a) ? p : null; };
   const nextAct = a => { const i = ACT_ORDER.indexOf(a), n = ACT_ORDER[i + 1]; return n && unitOf(n) === unitOf(a) ? n : null; };
   const unitActs = u => ACT_ORDER.filter(a => unitOf(a) === u);
@@ -3197,17 +3200,18 @@ Reply with only JSON: {"rows": [{"name": rubric row name, "earned": number, "max
   // ================= LEARN =================
   function renderLearn() {
     const fa = focusAct();
-    let h = `<p class="hint" style="text-align:center">Each act has five steps: understand it, rebuild it from memory, remember the main points, explain it, then pass the checkpoint. A Ready act keeps coming back in your reviews.</p>`;
+    let h = `<p class="hint" style="text-align:center">Each act has six steps: understand it, know the main events, rebuild it from memory, remember the main points, explain it, then pass the checkpoint. A Ready act keeps coming back in your reviews.</p>`;
     if (fa) h += `<button class="panel-card nextup" data-act="${fa}"><span class="tagline">Up next</span><b>${esc(ACTS[fa].title)}</b><span class="meta" style="text-align:left">${esc(actTag(fa))} · ${esc(actSteps(fa).find(x => !x.done).n)}</span></button>`;
     UNITS.forEach(u => {
       const acts = unitActs(u), us = SR.units[u], nReady = acts.filter(isReady).length;
-      h += `<div class="unit"><div class="unit-head"><span class="label">Unit ${u}${typeof UNIT_NAMES !== "undefined" && UNIT_NAMES[u] ? ` · ${esc(UNIT_NAMES[u])}` : ""}</span><span class="uh-btns"><button data-uq="${u}">Big questions</button><button data-uc="${u}">${us && us.pass ? "Unit checkpoint ✓" : `Unit checkpoint ${nReady}/${acts.length}`}</button></span></div>
+      h += `<div class="unit"><div class="unit-head"><span class="label">Unit ${u}${typeof UNIT_NAMES !== "undefined" && UNIT_NAMES[u] ? ` · ${esc(UNIT_NAMES[u])}` : ""}</span><span class="uh-btns"><button data-uk="${u}">Main events</button><button data-uq="${u}">Big questions</button><button data-uc="${u}">${us && us.pass ? "Unit checkpoint ✓" : `Unit checkpoint ${nReady}/${acts.length}`}</button></span></div>
         ${acts.map(a => { const p = actProgress(a), s = actStatus(a); return `<button class="act lrow" data-act="${a}"><span class="name">${esc(ACTS[a].title)}<small>Act ${a.split(".")[1]} · ${esc(ACTS[a].pages)}</small></span><span class="lr-right"><span class="chip-st ${s.cls}">${s.label}</span><span class="bar2"><i style="width:${Math.round(p.pct * 100)}%"></i><b style="width:${Math.round(p.n ? p.solid / p.n * 100 : 0)}%"></b></span></span></button>`; }).join("")}</div>`;
     });
     h += `<p class="meta">Light bar: facts seen. Dark bar: solid (remembered across 3+ weeks).</p>`;
     $("learn-body").innerHTML = h;
     document.querySelectorAll("#learn-body [data-act]").forEach(b => b.onclick = () => openLearnAct(b.dataset.act));
     document.querySelectorAll("#learn-body [data-uq]").forEach(b => b.onclick = () => startUnitQ(+b.dataset.uq));
+    document.querySelectorAll("#learn-body [data-uk]").forEach(b => b.onclick = () => startKnowUnit(+b.dataset.uk));
     document.querySelectorAll("#learn-body [data-uc]").forEach(b => b.onclick = () => startUnitCheck(+b.dataset.uc));
   }
   function openLearn() { go("learn", renderLearn); }
@@ -3253,10 +3257,10 @@ Reply with only JSON: {"rows": [{"name": rubric row name, "earned": number, "max
       <div class="dsec"><div class="label">How it ended up</div><ul class="bul">${S.results.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
       <div class="dsec"><div class="label">Connections</div><p class="conn"><span>Before</span> ${esc(S.before)}</p><p class="conn"><span>After</span> ${esc(S.after)}</p></div>
       <div class="answer"><div class="label">If you remember one thing</div><b>${esc(S.takeaway)}</b></div>
-      <div class="row" style="flex-direction:column;align-items:stretch;width:min(360px,100%);align-self:center"><button class="go" id="sk-check">I've got it: rebuild it from memory</button><button class="text-btn" id="sk-done">Done reading for now</button></div>`;
+      <div class="row" style="flex-direction:column;align-items:stretch;width:min(360px,100%);align-self:center"><button class="go" id="sk-check">Next: drill the main events</button><button class="text-btn" id="sk-done">Done reading for now</button></div>`;
     const mark = () => { activate(a); if (!actSt(a).read) { actSt(a).read = Date.now(); saveSR(); } };
     $("sk-back").onclick = () => { mark(); openLearnAct(a); };
-    $("sk-check").onclick = () => { mark(); startSkelCheck(a); };
+    $("sk-check").onclick = () => { mark(); startKnow(a); };
     $("sk-done").onclick = () => { mark(); openLearnAct(a); };
   }
 
@@ -3332,14 +3336,93 @@ Reply with only JSON:
   ];
   const bigModel = S => `${S.takeaway} ${S.turns.map(([y, t, , so]) => `${t} (${y}): ${so}`).join(" ")}`;
 
-  // ================= STEP 2: rebuild it from memory =================
+  // ================= STEP 2: know the main events =================
+  // Every main event gets two cards: "which event is this?" (description to name) and "what was it, and why did it matter?"
+  // (name to meaning). A miss comes back a few cards later. You finish when every card has been answered right.
+  const KN = { a: null, u: null, items: [], q: [], cur: null, first: {}, missed: new Set(), done: 0, total: 0 };
+  function startKnow(a) {
+    LA.act = a; activate(a);
+    const items = (SKEL[a] ? SKEL[a].turns : []).map(([y, t, w, so]) => ({ a, y, t, w, so }));
+    knowStart(items, a, null);
+  }
+  function startKnowUnit(u) {
+    const items = unitActs(u).flatMap(a => (SKEL[a] ? SKEL[a].turns : []).map(([y, t, w, so]) => ({ a, y, t, w, so })));
+    knowStart(items, null, u);
+  }
+  function knowStart(items, a, u) {
+    if (!items.length) return;
+    const q = [...shuffle(items.map(it => ({ it, k: "id" }))), ...shuffle(items.map(it => ({ it, k: "rec" })))];
+    Object.assign(KN, { a, u, items, q, cur: null, first: {}, missed: new Set(), done: 0, total: q.length });
+    go("know", knowNext);
+  }
+  const knowTitle = () => KN.a ? `${actTag(KN.a)} · Know the main events` : `Unit ${KN.u} · All main events`;
+  const knowBack = () => KN.a ? openLearnAct(KN.a) : openLearn();
+  function knowHead() {
+    return `<button class="text-btn" id="kn-quit" style="align-self:flex-start">&larr; ${KN.a ? esc(actTag(KN.a)) : "Learn"}</button>
+      <div class="qhead"><span class="label">${esc(knowTitle())}</span><span class="meta">${KN.done} of ${KN.total}</span></div><div class="cov"><i style="width:${Math.round(KN.done / KN.total * 100)}%"></i></div>`;
+  }
+  function knowNext() {
+    const c = KN.q.shift(); KN.cur = c;
+    if (!c) return knowFinish();
+    const it = c.it, key = it.a + "|" + it.t + "|" + c.k;
+    let h = knowHead();
+    if (c.k === "id") {
+      const pool = KN.items.filter(x => x.t !== it.t), same = pool.filter(x => x.a === it.a), others = shuffle(same.length >= 3 ? same : pool).slice(0, 3);
+      const ch = shuffle([it.t, ...others.map(x => x.t)]);
+      c.ch = ch; c.ans = ch.indexOf(it.t);
+      h += `<div class="panel-card qcard"><div class="tagline">Which main event is this?${KN.u ? ` · ${esc(actTag(it.a))}` : ""}</div><p class="q">${esc(it.w)}</p><div class="choices">${ch.map((t, i) => `<button class="choice" data-i="${i}"><span class="kbd">${i + 1}</span>${esc(t)}</button>`).join("")}</div><div id="kn-after"></div></div>`;
+    } else {
+      h += `<div class="panel-card qcard"><div class="tagline">What was it, and why did it matter?${KN.u ? ` · ${esc(actTag(it.a))}` : ""}</div><p class="q">${esc(it.t)} <span class="meta">(${esc(it.y)})</span></p>
+        <div id="kn-ask"><textarea id="kn-in" rows="3" placeholder="Say it or type it: what happened, and the so what."></textarea><div class="row" style="justify-content:flex-start"><button class="go small" id="kn-show">Show the answer</button></div></div><div id="kn-after"></div></div>`;
+    }
+    $("know-body").innerHTML = h;
+    $("kn-quit").onclick = knowBack;
+    const result = ok => {
+      if (!(key in KN.first)) KN.first[key] = ok;
+      if (ok) KN.done++; else { KN.missed.add(it.t); KN.q.splice(Math.min(KN.q.length, 3), 0, c); }
+    };
+    if (c.k === "id") {
+      document.querySelectorAll("#know-body .choice").forEach(b => b.onclick = () => {
+        const i = +b.dataset.i, ok = i === c.ans;
+        document.querySelectorAll("#know-body .choice").forEach((x, j) => { x.disabled = true; if (j === c.ans) x.classList.add("right"); else if (j === i) x.classList.add("wrong"); });
+        SFX.play(ok ? "right" : "wrong"); result(ok);
+        $("kn-after").innerHTML = `<div class="verdict inline ${ok ? "ok" : "bad"}"><b>${esc(it.t)}</b> (${esc(it.y)}). <span>So what: ${esc(it.so)}</span></div><button class="go small" id="kn-next">${ok ? "Next" : "Got it, it'll come back"}</button>`;
+        $("kn-next").onclick = knowNext; $("kn-next").focus({ preventScroll: true });
+      });
+    } else {
+      $("kn-in").focus({ preventScroll: true });
+      $("kn-show").onclick = () => {
+        const typed = $("kn-in").value.trim(); $("kn-ask").remove(); SFX.play("flip");
+        $("kn-after").innerHTML = `${typed ? `<p class="youtyped"><span class="label">You said</span> ${esc(typed)}</p>` : ""}<div class="answer"><div class="label">What happened</div><b>${esc(it.w)}</b><span><b>So what:</b> ${esc(it.so)}</span></div>
+          <p class="meta" style="text-align:left">Did you have both parts: what happened and why it mattered?</p><div class="row" style="justify-content:flex-start"><button class="go small" id="kn-yes">Got it</button><button class="text-btn" id="kn-no">Missed it</button></div>`;
+        $("kn-yes").onclick = () => { result(true); knowNext(); };
+        $("kn-no").onclick = () => { result(false); SFX.play("wrong"); knowNext(); };
+        $("kn-yes").focus({ preventScroll: true });
+      };
+    }
+  }
+  function knowFinish() {
+    const n = KN.items.length, firstRight = KN.items.filter(it => KN.first[it.a + "|" + it.t + "|id"] && KN.first[it.a + "|" + it.t + "|rec"]).length;
+    if (KN.a) { actSt(KN.a).know = { t: Date.now(), n, first: firstRight }; saveSR(); }
+    else unitActs(KN.u).forEach(a => { const m = KN.items.filter(it => it.a === a), f = m.filter(it => KN.first[it.a + "|" + it.t + "|id"] && KN.first[it.a + "|" + it.t + "|rec"]).length; if (m.length) actSt(a).know = { t: Date.now(), n: m.length, first: f }; saveSR(); });
+    SFX.play(firstRight === n ? "win" : "streak");
+    const missed = [...KN.missed];
+    $("know-body").innerHTML = `<div class="result"><div class="label">${esc(knowTitle())}</div><div class="big">${n} / ${n}</div><div class="meta">You can name and explain every main event. ${firstRight} of ${n} perfect on the first try.</div>
+      ${missed.length ? `<p class="hint" style="margin-top:8px">These took a second try: ${missed.map(esc).join(", ")}.</p>` : ""}
+      <div class="row" style="flex-direction:column;align-items:stretch;width:min(340px,100%);margin-top:10px">${KN.a ? `<button class="go" id="kn-on">Next: rebuild it from memory</button>` : ""}<button class="${KN.a ? "text-btn" : "go"}" id="kn-again">Drill again</button><button class="text-btn" id="kn-back">${KN.a ? "Back to the act" : "Back to Learn"}</button></div></div>`;
+    if ($("kn-on")) $("kn-on").onclick = () => startSkelCheck(KN.a);
+    $("kn-again").onclick = () => knowStart(KN.items, KN.a, KN.u);
+    $("kn-back").onclick = knowBack;
+  }
+
+  // ================= STEP 3: rebuild it from memory =================
   const SK = { a: null, order: null, people: null, big: null };
   function startSkelCheck(a) { LA.act = a; activate(a); Object.assign(SK, { a, order: null, people: null, big: null }); go("skchk", renderSkelCheck); }
   function renderSkelCheck() {
     const a = SK.a, S = SKEL[a], titles = S.turns.map(t => t[1]), sh = shuffle(titles.slice());
     const ppl = shuffle(S.people.map((p, i) => i)), names = shuffle(S.people.map(p => p[0]));
     $("skchk-body").innerHTML = `<button class="text-btn" id="sc-back" style="align-self:flex-start">&larr; ${esc(actTag(a))}</button>
-      <div><div class="tagline">${esc(actTag(a))} · Step 2 · Rebuild it from memory</div><h2 class="dive-title">${esc(ACTS[a].title)}</h2><p class="hint" style="margin-top:6px">No peeking. Pass with ${SKEL_PASS}%.</p></div>
+      <div><div class="tagline">${esc(actTag(a))} · Step 3 · Rebuild it from memory</div><h2 class="dive-title">${esc(ACTS[a].title)}</h2><p class="hint" style="margin-top:6px">No peeking. Pass with ${SKEL_PASS}%.</p></div>
       <div class="panel-card"><div class="tagline">1 · Turning points</div>${orderHTML("sc-ord", sh)}</div>
       <div class="panel-card"><div class="tagline">2 · Who did what?</div><div class="match-sel">${ppl.map(i => `<label class="msel"><span>${esc(S.people[i][2])}</span><select data-pi="${i}"><option value="">Choose…</option>${names.map(n => `<option>${esc(n)}</option>`).join("")}</select></label>`).join("")}</div><button class="go small" id="sc-ppl">Check</button><div id="sc-ppl-out"></div></div>
       <div class="panel-card"><div class="tagline">3 · The big picture</div><p class="q" style="margin:0">${esc(S.q)}</p>${bigAnswerHTML("sc-big", "Your answer", "Answer in 3 to 5 sentences. Name the turning points in order and explain how one led to the next.")}</div>
