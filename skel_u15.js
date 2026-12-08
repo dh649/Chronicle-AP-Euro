@@ -261,6 +261,44 @@ SKEL["5.2"] = {
     "Haiti becomes independent, and Napoleon sells Louisiana and gives up his American empire."
   ],
   before: "Act 4.4: the weak Directory depended on the army, and 18 Brumaire put Napoleon in power. Act 5.1: women's place had already been narrowed by separate spheres.",
-  after: "Next: Napoleon conquers an empire across Europe, which spreads the revolution's reforms but also sparks nationalism against France.",
+  after: "Act 5.3: Napoleon conquers an empire across Europe, which spreads the revolution's reforms but also sparks nationalism against France.",
   takeaway: "Napoleon used the army and plebiscites to end the revolution, keeping its equality and property rights for the middle class while ending its liberty, and the revolution's ideas of rights inspired Haiti's slaves to win their freedom."
+};
+
+SKEL["5.3"] = {
+  q: "How did Napoleon conquer most of Europe, why did his empire collapse, and how did the Congress of Vienna rebuild Europe afterward?",
+  setup: [
+    "By 1804 Napoleon is emperor, and the Peace of Amiens with Britain is already falling apart.",
+    "His army is a whole nation in arms: he can put 700,000 men in the field and keep fighting after huge losses.",
+    "Britain's navy rules the seas, and its money can pay any coalition against him."
+  ],
+  turns: [
+    ["1805", "Battle of Trafalgar", "Nelson destroys the French and Spanish fleets and dies in the battle.", "France can never invade Britain, so Napoleon has to fight Britain another way."],
+    ["1806", "Confederation of the Rhine formed", "After his great win at Austerlitz, Napoleon groups the western German princes under his control.", "The Holy Roman Empire ends after about a thousand years."],
+    ["1806", "Berlin Decrees start the Continental System", "After crushing Prussia at Jena, Napoleon bans British goods from Europe.", "Britain survives through its navy and the Americas, while Europe suffers and smuggles."],
+    ["1807", "Treaty of Tilsit", "Napoleon and Alexander I make peace; Prussia loses half its land.", "Napoleon is master of Europe, and humiliated Prussia starts to reform and turn nationalist."],
+    ["1808", "Spain rises against French rule", "Napoleon makes his brother Joseph king; peasants and priests start a guerrilla war, backed by Wellington.", "The 'Spanish ulcer' drains his army for years."],
+    ["1812", "Napoleon invades Russia", "600,000 men march in; the Russians retreat and burn everything, and Moscow burns.", "Only about 100,000 survive. Napoleon's power is broken."],
+    ["1813", "Battle of Leipzig", "Russia, Prussia, and Austria, paid by Britain, beat him in the Battle of the Nations.", "The allies take Paris in 1814, and Napoleon is exiled to Elba."],
+    ["1814", "Congress of Vienna", "The great powers restore the Bourbons, ring France with stronger states, and bring back legitimate monarchs.", "A balance of power that prevents a general war for about a hundred years."],
+    ["1815", "Battle of Waterloo", "Napoleon escapes Elba for the Hundred Days; Wellington and Blücher beat him in Belgium.", "Napoleon is exiled to St. Helena, and the Quadruple Alliance is renewed to keep the peace."]
+  ],
+  people: [
+    ["Napoleon I", "Emperor of the French", "Conquered most of Europe, made his family kings, created the Continental System, and invaded Russia.", "Spread the revolution's reforms across Europe, but his rule for France's benefit bred the nationalism that beat him.", ["Alexander I", "Duke of Wellington", "Klemens von Metternich"]],
+    ["Horatio Nelson", "British admiral", "Won at Trafalgar in 1805 and died in the battle.", "Gave Britain control of the seas for the rest of the war.", ["Napoleon I"]],
+    ["Alexander I", "Tsar of Russia", "Made peace at Tilsit, broke with the Continental System, and wouldn't negotiate after Moscow burned.", "His resistance destroyed the Grand Army; at Vienna he wanted Poland and proposed the Holy Alliance.", ["Napoleon I", "Klemens von Metternich"]],
+    ["Duke of Wellington", "British general", "Backed Spain's guerrillas, invaded France from Spain, and won at Waterloo.", "Helped bring down Napoleon twice.", ["Napoleon I"]],
+    ["Baron vom Stein", "Prussian reformer", "With Hardenberg, abolished serfdom and opened the officer corps to merit.", "Rebuilt Prussia to fight France 'with its own weapons' without a revolution.", ["Prince von Hardenberg"]],
+    ["Klemens von Metternich", "Austrian foreign minister", "Led the Congress of Vienna and built the Concert of Europe.", "His system aimed to prevent war by preventing revolution.", ["Viscount Castlereagh", "Alexander I"]],
+    ["Viscount Castlereagh", "British foreign secretary", "Arranged the Treaty of Chaumont and the Quadruple Alliance.", "Made the great powers commit to keeping the peace together.", ["Klemens von Metternich"]]
+  ],
+  results: [
+    "The Napoleonic Code, the end of serfdom, and the end of privilege spread across much of Europe and stayed.",
+    "Nationalism, especially in Germany and Spain, grew out of resistance to French rule.",
+    "The Holy Roman Empire is gone; a German Confederation replaces it.",
+    "The Vienna settlement restores monarchs and a balance of power, and the Concert of Europe keeps a general peace for about a century."
+  ],
+  before: "Act 5.2: Napoleon became First Consul, ended the revolution in France, and crowned himself emperor.",
+  after: "Next: Romanticism, the movement of feeling, nature, history, and nationalism that grew up during the Napoleonic years.",
+  takeaway: "Napoleon conquered Europe and spread the revolution's reforms, but Britain's sea power, the failed Continental System, Spain, Russia, and the nationalism his rule created destroyed his empire, and the Congress of Vienna rebuilt Europe on legitimacy and a balance of power."
 };

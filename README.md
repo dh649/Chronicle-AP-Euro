@@ -56,6 +56,8 @@ Each unit also has a **unit checkpoint**: a 20-question mixed test, turning poin
 - `unit5.js`: Unit 5, Act 1 (Women & Family in Early Modern Europe): its events, people, lesson, story cards, deep dives, and Event Test themes. This act is a theme, so only its key dates (1486, 1762, 1792) get date questions.
 - `unit5b.js`: Unit 5, Act 2 (Napoleon's Rise & the Haitian Revolution, pp. 392–399): events, people, lesson, story cards, two deep dives, and Event Test profiles. Written from the textbook pages, since there are no class notes for this act yet.
 - `nq_u5b.js`, `und_u5b.js`, `exam_u5b.js`: Act 5.2's questions, explain questions (plus two new Unit 5 big questions), and exam practice (a multiple choice set on Napoleon's 1799 proclamation and an SAQ).
+- `unit5c.js`: Unit 5, Act 3 (Napoleon's Empire, Fall & the Congress of Vienna, pp. 400–413): 9 main events plus background events, people, lesson, story, two deep dives, and Event Test profiles. Written from the textbook pages.
+- `nq_u5c.js`, `und_u5c.js`, `exam_u5c.js`: Act 5.3's questions, explain questions (plus a Unit 5 big question on Napoleon's career), and exam practice (a multiple choice set on Hardenberg's 1807 reform memo and an SAQ on Napoleonic armies).
 
 Open `index.html` in a browser to play. It also works on GitHub Pages with no build step.
 
