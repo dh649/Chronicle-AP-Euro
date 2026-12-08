@@ -666,7 +666,7 @@ details.settings { background: var(--surface); border: 1px solid var(--hair); bo
   </div>
 </section>
 
-<div class="version" aria-label="App version">v2.7 · Dec 8, 2026</div>
+<div class="version" aria-label="App version">v2.8 · Dec 8, 2026</div>
 
 <script src="skel_u2.js"></script>
 <script src="skel_u3.js"></script>
@@ -3355,6 +3355,11 @@ Reply with only JSON:
     Object.assign(KN, { a, u, items, q, cur: null, first: {}, missed: new Set(), done: 0, total: q.length });
     go("know", knowNext);
   }
+  // Blank out the event's own name words (and forms like Russia/Russians) so the clue can't be matched by eye.
+  function knowMask(title, text) {
+    const words = (title.match(/[\p{L}]+/gu) || []).filter(w => w.length >= 4 && !ET_STOP.has(w.toLowerCase()) && !/^(starts?|begins?|issued|formed|rises|against|declares?|crowns?)$/i.test(w));
+    return words.reduce((out, w) => out.replace(new RegExp(`(^|[^\\p{L}])${reEsc(w.slice(0, Math.max(4, w.length - 2)))}\\p{L}*`, "giu"), "$1____"), text);
+  }
   const knowTitle = () => KN.a ? `${actTag(KN.a)} · Know the main events` : `Unit ${KN.u} · All main events`;
   const knowBack = () => KN.a ? openLearnAct(KN.a) : openLearn();
   function knowHead() {
@@ -3367,10 +3372,18 @@ Reply with only JSON:
     const it = c.it, key = it.a + "|" + it.t + "|" + c.k;
     let h = knowHead();
     if (c.k === "id") {
-      const pool = KN.items.filter(x => x.t !== it.t), same = pool.filter(x => x.a === it.a), others = shuffle(same.length >= 3 ? same : pool).slice(0, 3);
+      // Harder choices: decoys are main events from the same unit closest in time (same kind of event when possible),
+      // the event's own name words are blanked out of the clue, and a retry shows the "so what" instead.
+      const unit = unitOf(it.a), all = ACT_ORDER.flatMap(a2 => (SKEL[a2] ? SKEL[a2].turns : []).map(([y, t, w, so]) => ({ a: a2, y, t, w, so })));
+      const kindOf = t => (t.match(/^(Battle|Treaty|Peace|Congress|Edict|Declaration|Constitution|Council|Diet)\b/) || [""])[0];
+      let pool = all.filter(x => x.t !== it.t && unitOf(x.a) === unit); if (pool.length < 3) pool = all.filter(x => x.t !== it.t);
+      const score = x => Math.abs(+x.y - +it.y) - (kindOf(x.t) && kindOf(x.t) === kindOf(it.t) ? 15 : 0) - (x.a === it.a ? 3 : 0) + Math.random() * 6;
+      const others = pool.map(x => [score(x), x]).sort((p1, p2) => p1[0] - p2[0]).slice(0, 3).map(p1 => p1[1]);
       const ch = shuffle([it.t, ...others.map(x => x.t)]);
       c.ch = ch; c.ans = ch.indexOf(it.t);
-      h += `<div class="panel-card qcard"><div class="tagline">Which main event is this?${KN.u ? ` · ${esc(actTag(it.a))}` : ""}</div><p class="q">${esc(it.w)}</p><div class="choices">${ch.map((t, i) => `<button class="choice" data-i="${i}"><span class="kbd">${i + 1}</span>${esc(t)}</button>`).join("")}</div><div id="kn-after"></div></div>`;
+      c.tries = (c.tries || 0) + 1;
+      const clue = knowMask(it.t, c.tries > 1 ? `So what: ${it.so}` : it.w);
+      h += `<div class="panel-card qcard"><div class="tagline">Which main event is this?${KN.u ? ` · ${esc(actTag(it.a))}` : ""}</div><p class="q">${esc(clue)}</p><div class="choices">${ch.map((t, i) => `<button class="choice" data-i="${i}"><span class="kbd">${i + 1}</span>${esc(t)}</button>`).join("")}</div><div id="kn-after"></div></div>`;
     } else {
       h += `<div class="panel-card qcard"><div class="tagline">What was it, and why did it matter?${KN.u ? ` · ${esc(actTag(it.a))}` : ""}</div><p class="q">${esc(it.t)} <span class="meta">(${esc(it.y)})</span></p>
         <div id="kn-ask"><textarea id="kn-in" rows="3" placeholder="Say it or type it: what happened, and the so what."></textarea><div class="row" style="justify-content:flex-start"><button class="go small" id="kn-show">Show the answer</button></div></div><div id="kn-after"></div></div>`;
